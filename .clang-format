@@ -1,0 +1,11 @@
+BasedOnStyle: Google
+Language: Cpp
+IndentWidth: 2
+ColumnLimit: 100
+AllowShortIfStatementsOnASingleLine: false
+AllowShortFunctionsOnASingleLine: Inline
+SpaceBeforeParens: ControlStatements
+BreakBeforeBraces: Attach
+PointerAlignment: Left
+SortIncludes: true
+NamespaceIndentation: None
