@@ -205,7 +205,15 @@ void HttpParser::finalize_headers() {
         fail(400, "malformed Content-Length");
         return;
       }
-      value = value * 10 + static_cast<std::size_t>(c - '0');
+      std::size_t digit = static_cast<std::size_t>(c - '0');
+      // Overflow guard: without this, a huge digit string could wrap
+      // size_t and sneak a tiny `value` past the max_body_bytes check
+      // below, defeating the body-size limit entirely.
+      if (value > (std::numeric_limits<std::size_t>::max() - digit) / 10) {
+        fail(400, "Content-Length value is too large");
+        return;
+      }
+      value = value * 10 + digit;
     }
     if (value > limits_.max_body_bytes) {
       fail(413, "request body too large");
